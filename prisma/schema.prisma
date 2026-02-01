@@ -1,0 +1,218 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// 系統用戶（管理員、教師）
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  password      String
+  name          String
+  phone         String?
+  role          Role      @default(TEACHER)
+  isActive      Boolean   @default(true)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  // 如果是教師，可以教授的課程
+  courses       Course[]
+}
+
+enum Role {
+  ADMIN
+  TEACHER
+}
+
+// 課程
+model Course {
+  id              String    @id @default(cuid())
+  name            String
+  slug            String    @unique
+  description     String
+  features        String    // JSON 字串存儲課程特色
+  originalPrice   Int
+  currentPrice    Int
+  sessions        Int       // 課程堂數
+  badge           String?   // 標籤（熱門、限額、新課）
+  isFeatured      Boolean   @default(false)
+  icon            String?   // 圖標 class name
+  isActive        Boolean   @default(true)
+  order           Int       @default(0)
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  // 教師
+  teacherId       String?
+  teacher         User?     @relation(fields: [teacherId], references: [id])
+
+  // 報名記錄
+  enrollments     Enrollment[]
+
+  // 試聽預約
+  trialBookings   TrialBooking[]
+}
+
+// 學生
+model Student {
+  id            String    @id @default(cuid())
+  name          String
+  age           String    // 年齡範圍（6-7、8-9、10-11、12+）
+  grade         String?   // 年級
+  school        String?   // 學校
+  notes         String?   // 備註
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  // 家長
+  parentId      String
+  parent        Parent    @relation(fields: [parentId], references: [id], onDelete: Cascade)
+
+  // 報名記錄
+  enrollments   Enrollment[]
+
+  // 試聽預約
+  trialBookings TrialBooking[]
+}
+
+// 家長
+model Parent {
+  id            String    @id @default(cuid())
+  name          String
+  email         String?
+  phone         String
+  address       String?
+  lineId        String?
+  notes         String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  // 子女
+  students      Student[]
+}
+
+// 報名記錄
+model Enrollment {
+  id              String           @id @default(cuid())
+  enrollmentDate  DateTime         @default(now())
+  status          EnrollmentStatus @default(PENDING)
+  paymentMethod   PaymentMethod?
+  paymentStatus   PaymentStatus    @default(PENDING)
+  paidAmount      Int?
+  discount        Int?             // 折扣金額
+  notes           String?
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+
+  // 學生
+  studentId       String
+  student         Student          @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  // 課程
+  courseId        String
+  course          Course           @relation(fields: [courseId], references: [id])
+}
+
+enum EnrollmentStatus {
+  PENDING    // 待確認
+  CONFIRMED  // 已確認
+  ACTIVE     // 上課中
+  COMPLETED  // 已完成
+  CANCELLED  // 已取消
+}
+
+enum PaymentMethod {
+  CREDIT_CARD  // 信用卡
+  TRANSFER     // 銀行轉帳
+  CASH         // 現場付款
+}
+
+enum PaymentStatus {
+  PENDING   // 待付款
+  PAID      // 已付款
+  REFUNDED  // 已退款
+}
+
+// 試聽預約
+model TrialBooking {
+  id              String             @id @default(cuid())
+  parentName      String
+  parentPhone     String
+  parentEmail     String?
+  studentName     String
+  studentAge      String             // 年齡範圍
+  message         String?            // 其他需求
+  status          TrialBookingStatus @default(PENDING)
+  scheduledDate   DateTime?          // 預約試聽日期
+  notes           String?            // 管理員備註
+  createdAt       DateTime           @default(now())
+  updatedAt       DateTime           @updatedAt
+
+  // 感興趣的課程（多對多）
+  courses         Course[]
+
+  // 如果轉為正式學生
+  studentId       String?
+  student         Student?           @relation(fields: [studentId], references: [id])
+}
+
+enum TrialBookingStatus {
+  PENDING     // 待聯繫
+  CONTACTED   // 已聯繫
+  SCHEDULED   // 已排程
+  COMPLETED   // 已完成試聽
+  ENROLLED    // 已報名正式課程
+  CANCELLED   // 已取消
+}
+
+// 學員心得
+model Testimonial {
+  id            String    @id @default(cuid())
+  parentName    String    // 家長姓名
+  parentRole    String    // 身份（如：小四學生家長）
+  content       String    // 心得內容
+  rating        Int       @default(5) // 評分 1-5
+  isApproved    Boolean   @default(false)
+  isDisplayed   Boolean   @default(false)
+  order         Int       @default(0)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
+
+// 網站設定
+model Setting {
+  id            String    @id @default(cuid())
+  key           String    @unique
+  value         String
+  description   String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
+
+// 聯絡訊息
+model ContactMessage {
+  id            String          @id @default(cuid())
+  name          String
+  email         String?
+  phone         String
+  subject       String?
+  message       String
+  status        MessageStatus   @default(UNREAD)
+  notes         String?         // 管理員備註
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+}
+
+enum MessageStatus {
+  UNREAD    // 未讀
+  READ      // 已讀
+  REPLIED   // 已回覆
+  ARCHIVED  // 已歸檔
+}
