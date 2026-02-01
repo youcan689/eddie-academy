@@ -1,36 +1,198 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Eddie記憶學院 - 使用說明
 
-## Getting Started
+## 🚀 如何開啟網站
 
-First, run the development server:
+### 方法一：直接開啟（最簡單）
+1. 打開檔案總管
+2. 導航到 `d:\oocoding\eddie-academy`
+3. 找到 `index.html` 檔案
+4. **雙擊** `index.html` 檔案
+5. 網站會在你的預設瀏覽器中自動開啟！
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+### 方法二：使用瀏覽器開啟
+1. 打開你的瀏覽器（Chrome、Edge、Firefox等）
+2. 按 `Ctrl + O` 開啟檔案對話框
+3. 導航到 `d:\oocoding\eddie-academy\index.html`
+4. 點擊「開啟」
+
+### 方法三：拖曳開啟
+1. 打開檔案總管，找到 `d:\oocoding\eddie-academy\index.html`
+2. 打開你的瀏覽器
+3. 將 `index.html` 檔案**拖曳**到瀏覽器視窗中
+
+---
+
+## 📚 網站功能介紹
+
+### 1️⃣ 首頁英雄區
+- **震撼的統計數據**：7倍速度提升、95%記憶保留率、10,000+成功學員
+- **立即體驗按鈕**：點擊後自動滾動到挑戰專區
+
+### 2️⃣ 記憶力挑戰專區 ⭐ 核心功能
+這是網站最重要的互動區域！提供三種挑戰：
+
+#### 📜 歷史年代挑戰
+- **內容**：清朝8個重要戰爭年代（1840-1900）
+- **難度**：⭐⭐⭐
+- **學習重點**：數字轉圖像記憶法
+
+#### 🧪 化學元素挑戰
+- **內容**：元素週期表前10個元素
+- **難度**：⭐⭐⭐⭐
+- **學習重點**：諧音聯想記憶法
+
+#### 🏥 醫學英文挑戰
+- **內容**：6個醫學專業術語（包含45字母超長單字）
+- **難度**：⭐⭐⭐⭐⭐
+- **學習重點**：拆解聯想記憶法
+
+### 3️⃣ 如何體驗挑戰
+
+#### 步驟1：選擇挑戰
+點擊任一挑戰卡片（歷史/化學/醫學）
+
+#### 步驟2：傳統記憶法（左側面板）
+1. 點擊「**開始傳統記憶**」按鈕
+2. 計時器開始計時
+3. 仔細閱讀並記住所有內容
+4. 記住後點擊「**我記住了！**」
+5. 系統會記錄你的時間
+
+#### 步驟3：Eddie記憶法（右側面板）
+1. 完成傳統記憶後，右側面板會自動解鎖 🔓
+2. 閱讀Eddie老師的記憶技巧說明
+3. 點擊「**開始Eddie記憶法**」
+4. 使用Eddie的方法重新記憶相同內容
+5. 完成後點擊「**我記住了！**」
+
+#### 步驟4：查看驚人對比
+- 系統會自動顯示兩種方法的時間對比圖表
+- 計算你的記憶速度提升倍數
+- 通常會看到 **5-8倍** 的速度提升！
+
+### 4️⃣ 學員真實成果區
+展示4位真實學員的成功案例：
+- **王同學**：清朝歷史 45分鐘 → 6分鐘（7.5倍）
+- **李同學**：元素週期表 2小時 → 15分鐘（8倍）
+- **陳先生**：醫學英文 3小時 → 25分鐘（7.2倍）
+- **張同學**：世界首都 90分鐘 → 12分鐘（7.5倍）
+
+### 5️⃣ 報名區
+- **報名正式課程**：完整系統化學習
+- **預約免費體驗課**：先試聽再決定
+- **30天退款保證**：零風險承諾
+
+---
+
+## 🎨 網站特色
+
+### 視覺設計
+✅ 深色主題配色（專業感）
+✅ 漸變色彩效果（現代感）
+✅ 流暢動畫效果（互動感）
+✅ 霓虹光暈效果（科技感）
+
+### 互動體驗
+✅ 即時計時器
+✅ 動態進度條
+✅ 解鎖機制（遊戲化）
+✅ 平滑滾動效果
+✅ 懸停動畫
+
+### 響應式設計
+✅ 支援桌面電腦
+✅ 支援平板
+✅ 支援手機
+
+---
+
+## 💡 使用技巧
+
+### 獲得最佳體驗
+1. **使用大螢幕**：桌面或筆電效果最佳
+2. **完整體驗**：至少完成一個挑戰看到對比效果
+3. **真實計時**：認真記憶，才能看到真實差異
+4. **分享給朋友**：讓他們也體驗記憶力提升的震撼
+
+### Eddie記憶法核心技巧
+- **數字編碼**：1=樹、2=鴨、3=山、4=死、5=鉤...
+- **圖像聯想**：越誇張荒謬越好記
+- **故事串聯**：用故事連結所有元素
+- **諧音轉換**：找到熟悉的諧音
+- **拆解記憶**：長單字拆成小塊
+
+---
+
+## 📁 檔案結構
+
+```
+eddie-academy/
+├── index.html      # 主頁面（包含所有內容）
+├── styles.css      # 完整樣式系統
+├── script.js       # 互動功能程式
+└── README.md       # 本說明文件
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🎯 網站目標
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 主要目的
+1. **展示效果**：讓訪客親身體驗記憶力提升
+2. **建立信任**：用真實數據和學員見證
+3. **引導報名**：在訪客最興奮時促成轉換
 
-## Learn More
+### 轉換漏斗
+訪客進入 → 體驗挑戰 → 看到驚人對比 → 閱讀學員見證 → 報名課程
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🔧 技術說明
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### 使用技術
+- **HTML5**：語意化標籤、SEO優化
+- **CSS3**：CSS變數、Flexbox、Grid、動畫
+- **JavaScript**：原生JS、無框架依賴
+- **字體**：Google Fonts（Noto Sans TC + Inter）
 
-## Deploy on Vercel
+### 瀏覽器支援
+- Chrome 90+
+- Edge 90+
+- Firefox 88+
+- Safari 14+
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 📞 聯絡資訊
+
+- **Email**: contact@eddie-academy.com
+- **Line**: @eddie-memory
+
+---
+
+## ✨ 下一步建議
+
+### 如果你想進一步開發
+1. **加入真實報名表單**：整合Google Forms或其他表單服務
+2. **加入更多挑戰**：英文單字、數學公式、法律條文等
+3. **加入影片教學**：Eddie老師的實際教學影片
+4. **加入學員社群**：Discord或Facebook社團連結
+5. **加入付款系統**：整合線上金流
+
+### 如果你想分享給別人
+1. **部署到網路**：使用GitHub Pages、Netlify或Vercel
+2. **購買網域**：例如 eddie-memory.com
+3. **SEO優化**：提交到Google Search Console
+4. **社群推廣**：分享到Facebook、Instagram、LINE
+
+---
+
+## 🎉 開始使用
+
+**現在就雙擊 `index.html` 開始體驗吧！**
+
+記得完整體驗至少一個挑戰，親自感受Eddie記憶法的威力！
+
+---
+
+*Eddie記憶學院 © 2026 版權所有*

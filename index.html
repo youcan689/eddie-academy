@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eddie記憶法 - 7倍速記憶力提升體驗</title>
+    <meta name="description" content="體驗Eddie老師獨創的超速記憶法，讓你的記憶力提升7倍！立即免費體驗歷史年代、化學元素、醫學英文的快速記憶技巧。">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-background"></div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="badge">🧠 科學實證的記憶革命</div>
+                <h1 class="hero-title">
+                    你的記憶力比你想像的
+                    <span class="highlight">快7倍</span>
+                </h1>
+                <p class="hero-subtitle">
+                    還在用傳統死記硬背？Eddie老師的超速記憶法已幫助<strong>10,000+學員</strong>突破記憶極限
+                </p>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">7x</div>
+                        <div class="stat-label">記憶速度提升</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">95%</div>
+                        <div class="stat-label">長期記憶保留率</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">10,000+</div>
+                        <div class="stat-label">成功學員</div>
+                    </div>
+                </div>
+                <button class="cta-button primary" onclick="scrollToChallenge()">
+                    🚀 立即免費體驗
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Challenge Section -->
+    <section id="challenge" class="challenge-section">
+        <div class="container">
+            <h2 class="section-title">💪 記憶力挑戰專區</h2>
+            <p class="section-subtitle">選擇一個主題，測試你的記憶速度！</p>
+            
+            <!-- Challenge Type Selection -->
+            <div class="challenge-types">
+                <div class="challenge-card" onclick="selectChallenge('history')">
+                    <div class="challenge-icon">📜</div>
+                    <h3>歷史年代</h3>
+                    <p>清朝重要戰爭年代</p>
+                    <div class="difficulty">難度: ⭐⭐⭐</div>
+                </div>
+                <div class="challenge-card" onclick="selectChallenge('chemistry')">
+                    <div class="challenge-icon">🧪</div>
+                    <h3>化學元素</h3>
+                    <p>元素週期表前20元素</p>
+                    <div class="difficulty">難度: ⭐⭐⭐⭐</div>
+                </div>
+                <div class="challenge-card" onclick="selectChallenge('medical')">
+                    <div class="challenge-icon">🏥</div>
+                    <h3>醫學英文</h3>
+                    <p>超長醫學專業術語</p>
+                    <div class="difficulty">難度: ⭐⭐⭐⭐⭐</div>
+                </div>
+            </div>
+
+            <!-- Challenge Arena -->
+            <div id="challenge-arena" class="challenge-arena hidden">
+                <div class="arena-header">
+                    <h3 id="arena-title">挑戰：歷史年代記憶</h3>
+                    <button class="close-btn" onclick="closeChallenge()">✕</button>
+                </div>
+                
+                <div class="comparison-container">
+                    <!-- Traditional Method -->
+                    <div class="method-panel traditional">
+                        <div class="method-header">
+                            <h4>😓 傳統死記硬背法</h4>
+                            <div class="timer" id="traditional-timer">00:00</div>
+                        </div>
+                        <div class="content-area" id="traditional-content">
+                            <!-- Content will be injected by JS -->
+                        </div>
+                        <button class="start-btn" id="traditional-start" onclick="startTraditional()">
+                            開始傳統記憶
+                        </button>
+                        <div class="result hidden" id="traditional-result"></div>
+                    </div>
+
+                    <!-- Eddie Method -->
+                    <div class="method-panel eddie">
+                        <div class="method-header">
+                            <h4>🚀 Eddie超速記憶法</h4>
+                            <div class="timer" id="eddie-timer">00:00</div>
+                        </div>
+                        <div class="content-area" id="eddie-content">
+                            <div class="locked-overlay">
+                                <div class="lock-icon">🔒</div>
+                                <p>完成傳統記憶後解鎖</p>
+                            </div>
+                        </div>
+                        <button class="start-btn disabled" id="eddie-start" onclick="startEddie()" disabled>
+                            Eddie記憶法（需先完成左側）
+                        </button>
+                        <div class="result hidden" id="eddie-result"></div>
+                    </div>
+                </div>
+
+                <!-- Final Comparison -->
+                <div class="final-comparison hidden" id="final-comparison">
+                    <h3>🎉 挑戰完成！你的記憶力對比</h3>
+                    <div class="comparison-chart">
+                        <div class="chart-bar traditional-bar">
+                            <div class="bar-label">傳統方法</div>
+                            <div class="bar-fill" id="traditional-bar"></div>
+                            <div class="bar-time" id="traditional-time"></div>
+                        </div>
+                        <div class="chart-bar eddie-bar">
+                            <div class="bar-label">Eddie方法</div>
+                            <div class="bar-fill" id="eddie-bar"></div>
+                            <div class="bar-time" id="eddie-time"></div>
+                        </div>
+                    </div>
+                    <div class="speed-boost" id="speed-boost"></div>
+                    <button class="cta-button primary" onclick="scrollToTestimonials()">
+                        看看其他學員的驚人成果 →
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials-section">
+        <div class="container">
+            <h2 class="section-title">🌟 學員真實成果</h2>
+            <p class="section-subtitle">看看Eddie老師的方法如何改變他們的學習效率</p>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="student-info">
+                        <div class="avatar">👨‍🎓</div>
+                        <div>
+                            <div class="student-name">王同學</div>
+                            <div class="student-grade">國三學生</div>
+                        </div>
+                    </div>
+                    <div class="challenge-name">📜 清朝歷史年代（15個事件）</div>
+                    <div class="time-comparison">
+                        <div class="before">
+                            <span class="label">使用前</span>
+                            <span class="time">45分鐘</span>
+                        </div>
+                        <div class="arrow">→</div>
+                        <div class="after">
+                            <span class="label">使用後</span>
+                            <span class="time">6分鐘</span>
+                        </div>
+                    </div>
+                    <div class="boost-badge">提升 7.5倍</div>
+                    <p class="testimonial-text">
+                        "以前背歷史年代總是背了就忘，用Eddie老師的圖像記憶法後，不僅記得快，而且一個月後還記得！"
+                    </p>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="student-info">
+                        <div class="avatar">👩‍🎓</div>
+                        <div>
+                            <div class="student-name">李同學</div>
+                            <div class="student-grade">高一學生</div>
+                        </div>
+                    </div>
+                    <div class="challenge-name">🧪 元素週期表（前36個元素）</div>
+                    <div class="time-comparison">
+                        <div class="before">
+                            <span class="label">使用前</span>
+                            <span class="time">2小時</span>
+                        </div>
+                        <div class="arrow">→</div>
+                        <div class="after">
+                            <span class="label">使用後</span>
+                            <span class="time">15分鐘</span>
+                        </div>
+                    </div>
+                    <div class="boost-badge">提升 8倍</div>
+                    <p class="testimonial-text">
+                        "化學元素符號和原子序一直是我的惡夢，Eddie老師的聯想記憶法讓我輕鬆搞定，化學成績從60分進步到92分！"
+                    </p>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="student-info">
+                        <div class="avatar">👨‍💼</div>
+                        <div>
+                            <div class="student-name">陳先生</div>
+                            <div class="student-grade">醫學系學生</div>
+                        </div>
+                    </div>
+                    <div class="challenge-name">🏥 醫學英文術語（50個單字）</div>
+                    <div class="time-comparison">
+                        <div class="before">
+                            <span class="label">使用前</span>
+                            <span class="time">3小時</span>
+                        </div>
+                        <div class="arrow">→</div>
+                        <div class="after">
+                            <span class="label">使用後</span>
+                            <span class="time">25分鐘</span>
+                        </div>
+                    </div>
+                    <div class="boost-badge">提升 7.2倍</div>
+                    <p class="testimonial-text">
+                        "醫學系要背的東西太多了，Eddie老師的方法讓我節省大量時間，現在可以更專注在理解病理機制上！"
+                    </p>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="student-info">
+                        <div class="avatar">👧</div>
+                        <div>
+                            <div class="student-name">張同學</div>
+                            <div class="student-grade">國二學生</div>
+                        </div>
+                    </div>
+                    <div class="challenge-name">🌍 世界各國首都（50個國家）</div>
+                    <div class="time-comparison">
+                        <div class="before">
+                            <span class="label">使用前</span>
+                            <span class="time">90分鐘</span>
+                        </div>
+                        <div class="arrow">→</div>
+                        <div class="after">
+                            <span class="label">使用後</span>
+                            <span class="time">12分鐘</span>
+                        </div>
+                    </div>
+                    <div class="boost-badge">提升 7.5倍</div>
+                    <p class="testimonial-text">
+                        "地理課本上密密麻麻的首都名稱，用Eddie老師的定位記憶法，我現在可以倒背如流！"
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>準備好釋放你的記憶潛能了嗎？</h2>
+                <p>加入Eddie老師的線上課程，系統化學習超速記憶法</p>
+                <div class="cta-buttons">
+                    <button class="cta-button primary large" onclick="registerCourse()">
+                        🎓 報名正式課程
+                    </button>
+                    <button class="cta-button secondary large" onclick="registerTrial()">
+                        🎯 預約免費體驗課
+                    </button>
+                </div>
+                <div class="guarantee">
+                    <span class="guarantee-icon">✓</span>
+                    <span>30天不滿意全額退款保證</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Eddie記憶學院</h4>
+                    <p>專業記憶力訓練領導品牌</p>
+                </div>
+                <div class="footer-section">
+                    <h4>聯絡我們</h4>
+                    <p>Email: contact@eddie-academy.com</p>
+                    <p>Line: @eddie-memory</p>
+                </div>
+                <div class="footer-section">
+                    <h4>課程資訊</h4>
+                    <p><a href="#challenge">免費體驗</a></p>
+                    <p><a href="#testimonials">學員見證</a></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Eddie記憶學院 版權所有</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
