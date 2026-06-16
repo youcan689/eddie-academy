@@ -1,275 +1,664 @@
 <!DOCTYPE html>
 <html lang="zh-TW">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Eddie記憶法 - 7倍速記憶力提升體驗</title>
-    <meta name="description" content="體驗Eddie老師獨創的超速記憶法，讓你的記憶力提升7倍！立即免費體驗歷史年代、化學元素、醫學英文的快速記憶技巧。">
+    <title>Eddie Academy｜用 AI 工具讓你的工作效率提升 10 倍</title>
+    <meta name="description" content="台灣最懂 AI 工具應用的教育品牌。Eddie 老師教你用 Cursor、Antigravity 等 AI 工具，不需要寫程式也能做出作品，讓學習和工作效率提升 10 倍。免費體驗課程，現在就開始！">
+    <meta name="keywords" content="AI工具,Cursor教學,AI學習,ChatGPT應用,台灣AI課程,Eddie教學,程式設計,人工智慧">
+    <meta property="og:title" content="Eddie Academy｜用 AI 工具讓你的工作效率提升 10 倍">
+    <meta property="og:description" content="台灣最懂 AI 工具應用的教育品牌。不需要寫程式也能做出作品，讓學習和工作效率提升 10 倍。">
+    <meta property="og:type" content="website">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
+    <!-- 導航欄 -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <span class="logo-icon">🤖</span>
+                <span class="logo-text">Eddie<span class="highlight">Academy</span></span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#home" class="nav-link">首頁</a></li>
+                <li><a href="#courses" class="nav-link">AI課程</a></li>
+                <li><a href="#tools" class="nav-link">工具介紹</a></li>
+                <li><a href="#testimonials" class="nav-link">學員見證</a></li>
+                <li><a href="#faq" class="nav-link">常見問題</a></li>
+            </ul>
+            <a href="#line-cta" class="nav-cta-btn">
+                <i class="fab fa-line"></i> 加入 LINE 免費諮詢
+            </a>
+            <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
     <!-- Hero Section -->
-    <section class="hero">
-        <div class="hero-background"></div>
+    <section id="home" class="hero">
+        <div class="hero-bg-grid"></div>
+        <div class="hero-glow hero-glow-1"></div>
+        <div class="hero-glow hero-glow-2"></div>
         <div class="container">
             <div class="hero-content">
-                <div class="badge">🧠 科學實證的記憶革命</div>
-                <h1 class="hero-title">
-                    你的記憶力比你想像的
-                    <span class="highlight">快7倍</span>
+                <div class="hero-badge">
+                    <span class="badge-dot"></span>
+                    🔥 台灣 AI 教育最夯課程，限額開放中
+                </div>
+                <h1 class="hero-title" id="home">
+                    不會寫程式？<br>
+                    <span class="gradient-text">AI 幫你做</span>
                 </h1>
                 <p class="hero-subtitle">
-                    還在用傳統死記硬背？Eddie老師的超速記憶法已幫助<strong>10,000+學員</strong>突破記憶極限
+                    Eddie 老師帶你用 <strong>Cursor ＋ Antigravity</strong> 等頂尖 AI 工具<br>
+                    讓學生省下 80% 讀書時間、讓上班族 10 倍工作效率<br>
+                    <span class="subtitle-highlight">不需要任何程式基礎！</span>
                 </p>
+
+                <!-- 三大客群痛點 -->
+                <div class="pain-points">
+                    <div class="pain-card">
+                        <span class="pain-icon">😩</span>
+                        <span>「AI 爆發，我不學<br>會不會被淘汰？」</span>
+                    </div>
+                    <div class="pain-card">
+                        <span class="pain-icon">📚</span>
+                        <span>「孩子作業壓力大，<br>有更好的方法嗎？」</span>
+                    </div>
+                    <div class="pain-card">
+                        <span class="pain-icon">💼</span>
+                        <span>「老闆說 AI 轉型，<br>我從哪裡開始？」</span>
+                    </div>
+                </div>
+
+                <div class="hero-buttons">
+                    <a href="#line-cta" class="btn-primary pulse-btn">
+                        <i class="fab fa-line"></i>
+                        免費加入 LINE，領取 AI 工具包
+                    </a>
+                    <a href="#courses" class="btn-secondary">
+                        <i class="fas fa-play-circle"></i>
+                        探索課程
+                    </a>
+                </div>
+
                 <div class="hero-stats">
                     <div class="stat-item">
-                        <div class="stat-number">7x</div>
-                        <div class="stat-label">記憶速度提升</div>
+                        <div class="stat-number" data-target="500">0</div>
+                        <div class="stat-plus">+</div>
+                        <div class="stat-label">學員人數</div>
                     </div>
+                    <div class="stat-divider"></div>
                     <div class="stat-item">
-                        <div class="stat-number">95%</div>
-                        <div class="stat-label">長期記憶保留率</div>
+                        <div class="stat-number" data-target="98">0</div>
+                        <div class="stat-plus">%</div>
+                        <div class="stat-label">滿意度</div>
                     </div>
+                    <div class="stat-divider"></div>
                     <div class="stat-item">
-                        <div class="stat-number">10,000+</div>
-                        <div class="stat-label">成功學員</div>
+                        <div class="stat-number" data-target="10">0</div>
+                        <div class="stat-plus">x</div>
+                        <div class="stat-label">效率提升</div>
                     </div>
                 </div>
-                <button class="cta-button primary" onclick="scrollToChallenge()">
-                    🚀 立即免費體驗
+            </div>
+
+            <!-- 右側浮動工具卡 -->
+            <div class="hero-visual">
+                <div class="tool-showcase">
+                    <div class="tool-card tool-card-1">
+                        <div class="tool-icon">⚡</div>
+                        <div class="tool-info">
+                            <div class="tool-name">Cursor</div>
+                            <div class="tool-desc">AI 寫程式神器</div>
+                        </div>
+                        <div class="tool-badge">Hot</div>
+                    </div>
+                    <div class="tool-card tool-card-2">
+                        <div class="tool-icon">🤖</div>
+                        <div class="tool-info">
+                            <div class="tool-name">Antigravity</div>
+                            <div class="tool-desc">AI 全能助手</div>
+                        </div>
+                        <div class="tool-badge">New</div>
+                    </div>
+                    <div class="tool-card tool-card-3">
+                        <div class="tool-icon">💬</div>
+                        <div class="tool-info">
+                            <div class="tool-name">ChatGPT</div>
+                            <div class="tool-desc">智能對話助理</div>
+                        </div>
+                    </div>
+                    <div class="tool-card tool-card-4">
+                        <div class="tool-icon">📝</div>
+                        <div class="tool-info">
+                            <div class="tool-name">Notion AI</div>
+                            <div class="tool-desc">AI 筆記整理</div>
+                        </div>
+                    </div>
+                    <div class="center-glow">
+                        <div class="center-icon">🎓</div>
+                        <div class="center-text">Eddie<br>教你用</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 滾動提示 -->
+        <div class="scroll-hint">
+            <span>往下探索</span>
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+
+    <!-- 痛點 → 解方 Section -->
+    <section class="problem-solution">
+        <div class="container">
+            <div class="ps-header">
+                <h2 class="section-title">你是不是也有這些困擾？</h2>
+                <p class="section-subtitle">90% 的人都被這些問題卡住了，Eddie 老師幫你一次解決</p>
+            </div>
+            <div class="ps-grid">
+                <div class="ps-card ps-problem">
+                    <div class="ps-icon">😰</div>
+                    <div class="ps-type">❌ 常見困擾</div>
+                    <h3>想學 AI 但不知從哪開始</h3>
+                    <p>網路資源太多、太雜，看了半天還是不知道怎麼用在自己的工作和學習上</p>
+                </div>
+                <div class="ps-arrow">→</div>
+                <div class="ps-card ps-solution">
+                    <div class="ps-icon">🚀</div>
+                    <div class="ps-type">✅ Eddie 的解法</div>
+                    <h3>手把手帶你從零到會用</h3>
+                    <p>用真實案例教學，讓你當天就能用 AI 工具做出有用的東西，立刻看到效果</p>
+                </div>
+
+                <div class="ps-card ps-problem">
+                    <div class="ps-icon">📉</div>
+                    <div class="ps-type">❌ 常見困擾</div>
+                    <h3>孩子讀書效率差、不主動</h3>
+                    <p>花很多時間在作業上，但考試成績還是沒有起色，家長不知道怎麼幫忙</p>
+                </div>
+                <div class="ps-arrow">→</div>
+                <div class="ps-card ps-solution">
+                    <div class="ps-icon">📈</div>
+                    <div class="ps-type">✅ Eddie 的解法</div>
+                    <h3>用 AI 讓孩子愛上自主學習</h3>
+                    <p>教孩子用 AI 當學習夥伴，自己找答案、整理筆記，培養主動思考的習慣</p>
+                </div>
+
+                <div class="ps-card ps-problem">
+                    <div class="ps-icon">⏰</div>
+                    <div class="ps-type">❌ 常見困擾</div>
+                    <h3>上班族想轉型但沒時間學</h3>
+                    <p>白天工作忙、晚上沒精神，想提升 AI 技能卻不知道怎麼擠出時間</p>
+                </div>
+                <div class="ps-arrow">→</div>
+                <div class="ps-card ps-solution">
+                    <div class="ps-icon">⚡</div>
+                    <div class="ps-type">✅ Eddie 的解法</div>
+                    <h3>週末 1 天學會職場 AI 技巧</h3>
+                    <p>濃縮精華內容，只學最實用的部分，週末一天就能上手，馬上用在工作上</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI 工具介紹 Section -->
+    <section id="tools" class="tools-section">
+        <div class="container">
+            <h2 class="section-title">🛠️ Eddie 老師教你用的 AI 神器</h2>
+            <p class="section-subtitle">這些都是目前最頂尖、最實用的 AI 工具，Eddie 老師親自示範教學</p>
+
+            <div class="tools-grid">
+                <div class="tool-detail-card featured">
+                    <div class="tool-detail-badge">主打教學</div>
+                    <div class="tool-detail-icon">⚡</div>
+                    <h3>Cursor</h3>
+                    <p class="tool-tagline">「讓你用說的，就能寫出程式」</p>
+                    <ul class="tool-features">
+                        <li><i class="fas fa-check"></i> 不需要會寫程式，用中文描述就能產生</li>
+                        <li><i class="fas fa-check"></i> 10 分鐘做出一個完整的網站</li>
+                        <li><i class="fas fa-check"></i> 自動修 Bug、自動寫文件</li>
+                        <li><i class="fas fa-check"></i> 開發者必學的生產力工具</li>
+                    </ul>
+                    <div class="tool-cta">
+                        <a href="#line-cta" class="btn-tool-primary">學習 Cursor →</a>
+                    </div>
+                </div>
+
+                <div class="tool-detail-card featured">
+                    <div class="tool-detail-badge">主打教學</div>
+                    <div class="tool-detail-icon">🤖</div>
+                    <h3>Antigravity</h3>
+                    <p class="tool-tagline">「AI 全能助手，讓你的效率飛升」</p>
+                    <ul class="tool-features">
+                        <li><i class="fas fa-check"></i> AI 自動完成重複性工作</li>
+                        <li><i class="fas fa-check"></i> 智能分析資料、產生報告</li>
+                        <li><i class="fas fa-check"></i> 跨平台整合多種 AI 能力</li>
+                        <li><i class="fas fa-check"></i> 適合上班族日常工作流程</li>
+                    </ul>
+                    <div class="tool-cta">
+                        <a href="#line-cta" class="btn-tool-primary">學習 Antigravity →</a>
+                    </div>
+                </div>
+
+                <div class="tool-detail-card">
+                    <div class="tool-detail-icon">💬</div>
+                    <h3>ChatGPT 進階應用</h3>
+                    <p class="tool-tagline">「從新手到高手的 Prompt 技巧」</p>
+                    <ul class="tool-features">
+                        <li><i class="fas fa-check"></i> 寫出讓 AI 聽懂的指令</li>
+                        <li><i class="fas fa-check"></i> 學習輔助、作文、資料整理</li>
+                        <li><i class="fas fa-check"></i> 職場報告、Email 自動生成</li>
+                    </ul>
+                    <div class="tool-cta">
+                        <a href="#line-cta" class="btn-tool-secondary">了解更多</a>
+                    </div>
+                </div>
+
+                <div class="tool-detail-card">
+                    <div class="tool-detail-icon">📝</div>
+                    <h3>Notion AI 筆記術</h3>
+                    <p class="tool-tagline">「讓 AI 幫你整理所有知識」</p>
+                    <ul class="tool-features">
+                        <li><i class="fas fa-check"></i> AI 自動整理讀書筆記</li>
+                        <li><i class="fas fa-check"></i> 建立個人知識庫</li>
+                        <li><i class="fas fa-check"></i> 學生、上班族都適用</li>
+                    </ul>
+                    <div class="tool-cta">
+                        <a href="#line-cta" class="btn-tool-secondary">了解更多</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 課程 Section -->
+    <section id="courses" class="courses-section">
+        <div class="container">
+            <h2 class="section-title">📚 選擇你的 AI 學習路徑</h2>
+            <p class="section-subtitle">依照你的需求，找到最適合的課程方案</p>
+
+            <!-- 客群切換 -->
+            <div class="audience-tabs">
+                <button class="tab-btn active" onclick="switchTab('student')" id="tab-student">
+                    🎓 學生 / 家長
+                </button>
+                <button class="tab-btn" onclick="switchTab('worker')" id="tab-worker">
+                    💼 上班族
+                </button>
+                <button class="tab-btn" onclick="switchTab('beginner')" id="tab-beginner">
+                    🌱 AI 零基礎
                 </button>
             </div>
+
+            <!-- 學生課程 -->
+            <div class="course-panel" id="panel-student">
+                <div class="courses-grid">
+                    <div class="course-card hot">
+                        <div class="course-tag hot-tag">🔥 最熱門</div>
+                        <div class="course-emoji">🤖</div>
+                        <h3>AI 讀書神器工作坊</h3>
+                        <p class="course-desc">教孩子用 ChatGPT + Notion AI 整理筆記、自動出題、背單字，省下 80% 準備考試的時間</p>
+                        <ul class="course-points">
+                            <li>✅ 用 AI 自動整理課本重點</li>
+                            <li>✅ 讓 AI 出模擬考題</li>
+                            <li>✅ 英文作文、翻譯不再難</li>
+                            <li>✅ 適合國高中、大學生</li>
+                        </ul>
+                        <div class="course-meta">
+                            <span><i class="fas fa-clock"></i> 3 小時工作坊</span>
+                            <span><i class="fas fa-users"></i> 親子共學可</span>
+                        </div>
+                        <a href="#line-cta" class="course-cta">立即報名 →</a>
+                    </div>
+
+                    <div class="course-card">
+                        <div class="course-emoji">👨‍👩‍👧</div>
+                        <h3>親子 AI 共學營</h3>
+                        <p class="course-desc">家長和孩子一起學，建立「用 AI 解決問題」的思維，讓孩子從小就有 AI 時代競爭力</p>
+                        <ul class="course-points">
+                            <li>✅ 親子一起動手做</li>
+                            <li>✅ 家長也能學到東西</li>
+                            <li>✅ 輕鬆有趣不枯燥</li>
+                            <li>✅ 8-18 歲都適合</li>
+                        </ul>
+                        <div class="course-meta">
+                            <span><i class="fas fa-clock"></i> 半日營</span>
+                            <span><i class="fas fa-users"></i> 限額 10 組</span>
+                        </div>
+                        <a href="#line-cta" class="course-cta">預約諮詢 →</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 上班族課程 -->
+            <div class="course-panel hidden" id="panel-worker">
+                <div class="courses-grid">
+                    <div class="course-card hot">
+                        <div class="course-tag hot-tag">🔥 上班族首選</div>
+                        <div class="course-emoji">⚡</div>
+                        <h3>Cursor + AI 職場加速器</h3>
+                        <p class="course-desc">用 Cursor 和 Antigravity 讓你的工作效率直接 10 倍，不需要會寫程式，任何職業都能用</p>
+                        <ul class="course-points">
+                            <li>✅ 用說的就能做網站、工具</li>
+                            <li>✅ AI 自動寫報告、整理資料</li>
+                            <li>✅ Email、PPT 讓 AI 幫你做</li>
+                            <li>✅ 立即套用在工作上</li>
+                        </ul>
+                        <div class="course-meta">
+                            <span><i class="fas fa-clock"></i> 週末 1 日班</span>
+                            <span><i class="fas fa-users"></i> 限額 8 名</span>
+                        </div>
+                        <a href="#line-cta" class="course-cta">立即報名 →</a>
+                    </div>
+
+                    <div class="course-card">
+                        <div class="course-emoji">📊</div>
+                        <h3>ChatGPT 職場進階班</h3>
+                        <p class="course-desc">從「會用 ChatGPT」到「精通 Prompt 工程」，讓你在職場成為 AI 達人，同事都來問你</p>
+                        <ul class="course-points">
+                            <li>✅ 進階 Prompt 技巧</li>
+                            <li>✅ 自動化重複性工作</li>
+                            <li>✅ 建立個人 AI 工作流</li>
+                            <li>✅ 適合各種職業</li>
+                        </ul>
+                        <div class="course-meta">
+                            <span><i class="fas fa-clock"></i> 3 小時</span>
+                            <span><i class="fas fa-calendar"></i> 週六下午</span>
+                        </div>
+                        <a href="#line-cta" class="course-cta">預約諮詢 →</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 零基礎課程 -->
+            <div class="course-panel hidden" id="panel-beginner">
+                <div class="courses-grid">
+                    <div class="course-card hot">
+                        <div class="course-tag hot-tag">🌱 入門推薦</div>
+                        <div class="course-emoji">🚀</div>
+                        <h3>ChatGPT 入門 1 日班</h3>
+                        <p class="course-desc">從完全不懂到當天就會用！手把手帶你走過 ChatGPT 的所有基本功能，適合任何年齡</p>
+                        <ul class="course-points">
+                            <li>✅ 零基礎也能學</li>
+                            <li>✅ 當天就能獨立使用</li>
+                            <li>✅ 學完有工具清單和教材</li>
+                            <li>✅ 附 LINE 群組答疑</li>
+                        </ul>
+                        <div class="course-meta">
+                            <span><i class="fas fa-clock"></i> 週末 1 日班</span>
+                            <span><i class="fas fa-heart"></i> 全年齡歡迎</span>
+                        </div>
+                        <a href="#line-cta" class="course-cta">立即報名 →</a>
+                    </div>
+
+                    <div class="course-card">
+                        <div class="course-emoji">🎯</div>
+                        <h3>AI 工具實戰體驗班</h3>
+                        <p class="course-desc">一次體驗 4 個最強 AI 工具，讓你知道哪個最適合自己，再決定要深入學哪個</p>
+                        <ul class="course-points">
+                            <li>✅ ChatGPT / Cursor / Notion AI / Antigravity</li>
+                            <li>✅ 親自動手操作</li>
+                            <li>✅ Eddie 老師現場示範</li>
+                            <li>✅ 含課後資源包</li>
+                        </ul>
+                        <div class="course-meta">
+                            <span><i class="fas fa-clock"></i> 2 小時體驗</span>
+                            <span><i class="fas fa-gift"></i> 免費體驗名額</span>
+                        </div>
+                        <a href="#line-cta" class="course-cta">預約免費體驗 →</a>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
-    <!-- Challenge Section -->
-    <section id="challenge" class="challenge-section">
+    <!-- LINE 官方帳號 CTA Section -->
+    <section id="line-cta" class="line-cta-section">
         <div class="container">
-            <h2 class="section-title">💪 記憶力挑戰專區</h2>
-            <p class="section-subtitle">選擇一個主題，測試你的記憶速度！</p>
-            
-            <!-- Challenge Type Selection -->
-            <div class="challenge-types">
-                <div class="challenge-card" onclick="selectChallenge('history')">
-                    <div class="challenge-icon">📜</div>
-                    <h3>歷史年代</h3>
-                    <p>清朝重要戰爭年代</p>
-                    <div class="difficulty">難度: ⭐⭐⭐</div>
-                </div>
-                <div class="challenge-card" onclick="selectChallenge('chemistry')">
-                    <div class="challenge-icon">🧪</div>
-                    <h3>化學元素</h3>
-                    <p>元素週期表前20元素</p>
-                    <div class="difficulty">難度: ⭐⭐⭐⭐</div>
-                </div>
-                <div class="challenge-card" onclick="selectChallenge('medical')">
-                    <div class="challenge-icon">🏥</div>
-                    <h3>醫學英文</h3>
-                    <p>超長醫學專業術語</p>
-                    <div class="difficulty">難度: ⭐⭐⭐⭐⭐</div>
-                </div>
-            </div>
-
-            <!-- Challenge Arena -->
-            <div id="challenge-arena" class="challenge-arena hidden">
-                <div class="arena-header">
-                    <h3 id="arena-title">挑戰：歷史年代記憶</h3>
-                    <button class="close-btn" onclick="closeChallenge()">✕</button>
-                </div>
-                
-                <div class="comparison-container">
-                    <!-- Traditional Method -->
-                    <div class="method-panel traditional">
-                        <div class="method-header">
-                            <h4>😓 傳統死記硬背法</h4>
-                            <div class="timer" id="traditional-timer">00:00</div>
-                        </div>
-                        <div class="content-area" id="traditional-content">
-                            <!-- Content will be injected by JS -->
-                        </div>
-                        <button class="start-btn" id="traditional-start" onclick="startTraditional()">
-                            開始傳統記憶
-                        </button>
-                        <div class="result hidden" id="traditional-result"></div>
+            <div class="line-cta-box">
+                <div class="line-cta-content">
+                    <div class="line-icon-big">
+                        <i class="fab fa-line"></i>
                     </div>
-
-                    <!-- Eddie Method -->
-                    <div class="method-panel eddie">
-                        <div class="method-header">
-                            <h4>🚀 Eddie超速記憶法</h4>
-                            <div class="timer" id="eddie-timer">00:00</div>
+                    <div class="line-cta-text">
+                        <h2>加入 LINE 官方帳號<br><span class="gradient-text">免費領取 AI 工具大禮包</span></h2>
+                        <p>加入後立即獲得：</p>
+                        <ul class="line-benefits">
+                            <li><i class="fas fa-gift"></i> AI 工具新手入門指南（PDF）</li>
+                            <li><i class="fas fa-gift"></i> 精選 ChatGPT 提示詞 50 句</li>
+                            <li><i class="fas fa-gift"></i> Cursor 快速上手影片教學</li>
+                            <li><i class="fas fa-gift"></i> 免費 30 分鐘 AI 學習諮詢</li>
+                        </ul>
+                        <div class="line-cta-buttons">
+                            <a href="https://lin.ee/your-line-id" target="_blank" class="btn-line-primary" id="line-join-btn">
+                                <i class="fab fa-line"></i> 立即加入 LINE 官方帳號
+                            </a>
+                            <p class="line-note">📣 現在加入還有額外優惠，限時開放中！</p>
                         </div>
-                        <div class="content-area" id="eddie-content">
-                            <div class="locked-overlay">
-                                <div class="lock-icon">🔒</div>
-                                <p>完成傳統記憶後解鎖</p>
-                            </div>
-                        </div>
-                        <button class="start-btn disabled" id="eddie-start" onclick="startEddie()" disabled>
-                            Eddie記憶法（需先完成左側）
-                        </button>
-                        <div class="result hidden" id="eddie-result"></div>
                     </div>
                 </div>
-
-                <!-- Final Comparison -->
-                <div class="final-comparison hidden" id="final-comparison">
-                    <h3>🎉 挑戰完成！你的記憶力對比</h3>
-                    <div class="comparison-chart">
-                        <div class="chart-bar traditional-bar">
-                            <div class="bar-label">傳統方法</div>
-                            <div class="bar-fill" id="traditional-bar"></div>
-                            <div class="bar-time" id="traditional-time"></div>
-                        </div>
-                        <div class="chart-bar eddie-bar">
-                            <div class="bar-label">Eddie方法</div>
-                            <div class="bar-fill" id="eddie-bar"></div>
-                            <div class="bar-time" id="eddie-time"></div>
+                <div class="line-qr-area">
+                    <div class="qr-placeholder">
+                        <i class="fab fa-line qr-icon"></i>
+                        <p>掃描加入<br>LINE 官方帳號</p>
+                        <div class="qr-code-box">
+                            <div class="qr-loading">QR Code<br>請向 Eddie 老師索取</div>
                         </div>
                     </div>
-                    <div class="speed-boost" id="speed-boost"></div>
-                    <button class="cta-button primary" onclick="scrollToTestimonials()">
-                        看看其他學員的驚人成果 →
-                    </button>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Testimonials Section -->
+    <!-- 學員見證 Section -->
     <section id="testimonials" class="testimonials-section">
         <div class="container">
             <h2 class="section-title">🌟 學員真實成果</h2>
-            <p class="section-subtitle">看看Eddie老師的方法如何改變他們的學習效率</p>
-            
+            <p class="section-subtitle">看看他們學完 AI 工具後的驚人改變</p>
+
             <div class="testimonials-grid">
                 <div class="testimonial-card">
-                    <div class="student-info">
+                    <div class="testimonial-header">
+                        <div class="avatar">👩‍💼</div>
+                        <div class="testimonial-meta">
+                            <div class="student-name">Sarah 陳</div>
+                            <div class="student-role">行銷主管</div>
+                            <div class="stars">⭐⭐⭐⭐⭐</div>
+                        </div>
+                    </div>
+                    <div class="before-after">
+                        <div class="ba-item before">
+                            <span class="ba-label">學前</span>
+                            <span class="ba-value bad">寫一份報告 3 小時</span>
+                        </div>
+                        <div class="ba-arrow">→</div>
+                        <div class="ba-item after">
+                            <span class="ba-label">學後</span>
+                            <span class="ba-value good">20 分鐘搞定</span>
+                        </div>
+                    </div>
+                    <p class="testimonial-text">「用 Eddie 老師教的 ChatGPT 技巧，我現在寫行銷報告快了 9 倍！老闆還以為我加班熬夜，其實是 AI 幫我的哈哈」</p>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
                         <div class="avatar">👨‍🎓</div>
-                        <div>
-                            <div class="student-name">王同學</div>
-                            <div class="student-grade">國三學生</div>
+                        <div class="testimonial-meta">
+                            <div class="student-name">小明爸爸</div>
+                            <div class="student-role">家長（孩子高二）</div>
+                            <div class="stars">⭐⭐⭐⭐⭐</div>
                         </div>
                     </div>
-                    <div class="challenge-name">📜 清朝歷史年代（15個事件）</div>
-                    <div class="time-comparison">
-                        <div class="before">
-                            <span class="label">使用前</span>
-                            <span class="time">45分鐘</span>
+                    <div class="before-after">
+                        <div class="ba-item before">
+                            <span class="ba-label">學前</span>
+                            <span class="ba-value bad">孩子作業寫到半夜</span>
                         </div>
-                        <div class="arrow">→</div>
-                        <div class="after">
-                            <span class="label">使用後</span>
-                            <span class="time">6分鐘</span>
+                        <div class="ba-arrow">→</div>
+                        <div class="ba-item after">
+                            <span class="ba-label">學後</span>
+                            <span class="ba-value good">9 點前全部完成</span>
                         </div>
                     </div>
-                    <div class="boost-badge">提升 7.5倍</div>
-                    <p class="testimonial-text">
-                        "以前背歷史年代總是背了就忘，用Eddie老師的圖像記憶法後，不僅記得快，而且一個月後還記得！"
-                    </p>
+                    <p class="testimonial-text">「帶孩子去上了 AI 讀書神器工作坊，孩子現在會自己用 ChatGPT 整理筆記、出考題，數學成績從 65 進步到 87！」</p>
                 </div>
 
                 <div class="testimonial-card">
-                    <div class="student-info">
+                    <div class="testimonial-header">
+                        <div class="avatar">👨‍💻</div>
+                        <div class="testimonial-meta">
+                            <div class="student-name">阿峻</div>
+                            <div class="student-role">軟體工程師</div>
+                            <div class="stars">⭐⭐⭐⭐⭐</div>
+                        </div>
+                    </div>
+                    <div class="before-after">
+                        <div class="ba-item before">
+                            <span class="ba-label">學前</span>
+                            <span class="ba-value bad">寫功能需要 1 天</span>
+                        </div>
+                        <div class="ba-arrow">→</div>
+                        <div class="ba-item after">
+                            <span class="ba-label">學後</span>
+                            <span class="ba-value good">2 小時完成</span>
+                        </div>
+                    </div>
+                    <p class="testimonial-text">「Eddie 老師的 Cursor 教學讓我工程效率爆炸提升，現在我是公司最快的工程師，薪水也談到更好了！」</p>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
                         <div class="avatar">👩‍🎓</div>
-                        <div>
-                            <div class="student-name">李同學</div>
-                            <div class="student-grade">高一學生</div>
+                        <div class="testimonial-meta">
+                            <div class="student-name">Anna 林</div>
+                            <div class="student-role">大四學生</div>
+                            <div class="stars">⭐⭐⭐⭐⭐</div>
                         </div>
                     </div>
-                    <div class="challenge-name">🧪 元素週期表（前36個元素）</div>
-                    <div class="time-comparison">
-                        <div class="before">
-                            <span class="label">使用前</span>
-                            <span class="time">2小時</span>
+                    <div class="before-after">
+                        <div class="ba-item before">
+                            <span class="ba-label">學前</span>
+                            <span class="ba-value bad">論文卡關 2 個月</span>
                         </div>
-                        <div class="arrow">→</div>
-                        <div class="after">
-                            <span class="label">使用後</span>
-                            <span class="time">15分鐘</span>
-                        </div>
-                    </div>
-                    <div class="boost-badge">提升 8倍</div>
-                    <p class="testimonial-text">
-                        "化學元素符號和原子序一直是我的惡夢，Eddie老師的聯想記憶法讓我輕鬆搞定，化學成績從60分進步到92分！"
-                    </p>
-                </div>
-
-                <div class="testimonial-card">
-                    <div class="student-info">
-                        <div class="avatar">👨‍💼</div>
-                        <div>
-                            <div class="student-name">陳先生</div>
-                            <div class="student-grade">醫學系學生</div>
+                        <div class="ba-arrow">→</div>
+                        <div class="ba-item after">
+                            <span class="ba-label">學後</span>
+                            <span class="ba-value good">2 週完成初稿</span>
                         </div>
                     </div>
-                    <div class="challenge-name">🏥 醫學英文術語（50個單字）</div>
-                    <div class="time-comparison">
-                        <div class="before">
-                            <span class="label">使用前</span>
-                            <span class="time">3小時</span>
-                        </div>
-                        <div class="arrow">→</div>
-                        <div class="after">
-                            <span class="label">使用後</span>
-                            <span class="time">25分鐘</span>
-                        </div>
-                    </div>
-                    <div class="boost-badge">提升 7.2倍</div>
-                    <p class="testimonial-text">
-                        "醫學系要背的東西太多了，Eddie老師的方法讓我節省大量時間，現在可以更專注在理解病理機制上！"
-                    </p>
-                </div>
-
-                <div class="testimonial-card">
-                    <div class="student-info">
-                        <div class="avatar">👧</div>
-                        <div>
-                            <div class="student-name">張同學</div>
-                            <div class="student-grade">國二學生</div>
-                        </div>
-                    </div>
-                    <div class="challenge-name">🌍 世界各國首都（50個國家）</div>
-                    <div class="time-comparison">
-                        <div class="before">
-                            <span class="label">使用前</span>
-                            <span class="time">90分鐘</span>
-                        </div>
-                        <div class="arrow">→</div>
-                        <div class="after">
-                            <span class="label">使用後</span>
-                            <span class="time">12分鐘</span>
-                        </div>
-                    </div>
-                    <div class="boost-badge">提升 7.5倍</div>
-                    <p class="testimonial-text">
-                        "地理課本上密密麻麻的首都名稱，用Eddie老師的定位記憶法，我現在可以倒背如流！"
-                    </p>
+                    <p class="testimonial-text">「學了 AI 工具後，論文資料整理、大綱架構都讓 AI 幫我，指導教授說我這次進步最多！感謝 Eddie 老師！」</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- CTA Section -->
-    <section class="cta-section">
+    <!-- FAQ Section -->
+    <section id="faq" class="faq-section">
         <div class="container">
-            <div class="cta-content">
-                <h2>準備好釋放你的記憶潛能了嗎？</h2>
-                <p>加入Eddie老師的線上課程，系統化學習超速記憶法</p>
-                <div class="cta-buttons">
-                    <button class="cta-button primary large" onclick="registerCourse()">
-                        🎓 報名正式課程
-                    </button>
-                    <button class="cta-button secondary large" onclick="registerTrial()">
-                        🎯 預約免費體驗課
-                    </button>
+            <h2 class="section-title">💡 常見問題</h2>
+            <p class="section-subtitle">有疑問？這裡有答案，或直接加 LINE 問 Eddie 老師</p>
+
+            <div class="faq-grid">
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">
+                        <span>我完全不懂電腦，可以學嗎？</span>
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>完全可以！Eddie 老師的課程設計就是給「不懂科技」的人用的。我們會從最基礎教起，保證你當天就能上手。很多學員都是從零開始，現在都在用 AI 工具工作了。</p>
+                    </div>
                 </div>
-                <div class="guarantee">
-                    <span class="guarantee-icon">✓</span>
-                    <span>30天不滿意全額退款保證</span>
+
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">
+                        <span>Cursor 和 Antigravity 要付費嗎？</span>
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>兩個工具都有免費版可以用，足夠你學習和初期使用。付費版有更多功能，但我們會教你如何用免費功能就達到 80% 的效果。不需要先付費，學完再決定要不要升級。</p>
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">
+                        <span>幾歲的孩子適合學 AI 工具？</span>
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>我們的課程針對 8 歲以上設計，但重點是孩子要能夠打字和基本操作電腦。國小高年級、國中、高中生都非常適合，越早學越有競爭力！親子共學效果更好，家長一起來也歡迎。</p>
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">
+                        <span>課程是線上還是線下？</span>
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>目前提供線上和線下兩種模式。線下課程在台灣各地舉辦，線上課程透過 Zoom 進行，一樣可以即時互動和提問。加入 LINE 後會告知最新課程地點和時間。</p>
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">
+                        <span>學完之後有人可以問問題嗎？</span>
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>有！所有學員都會加入專屬的 LINE 群組，Eddie 老師和助教都在裡面，有問題隨時可以問。我們不只是上完課就結束，而是持續陪伴你把 AI 工具用起來！</p>
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">
+                        <span>不滿意可以退款嗎？</span>
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>可以！我們提供 7 天不滿意退款保證。如果你上完課覺得沒有幫助，或者對課程品質不滿意，可以全額退費，不需要任何理由。我們對自己的課程品質非常有信心！</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-more">
+                <p>還有其他問題？</p>
+                <a href="#line-cta" class="btn-primary">
+                    <i class="fab fa-line"></i> 直接問 Eddie 老師
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 最終 CTA Section -->
+    <section class="final-cta">
+        <div class="final-cta-bg"></div>
+        <div class="container">
+            <div class="final-cta-content">
+                <div class="final-badge">⏰ 限時優惠</div>
+                <h2>現在就開始你的 AI 學習之旅</h2>
+                <p>AI 時代已經來臨，早一天學，就多一天的競爭優勢<br>加入 LINE，今天就開始！</p>
+                <div class="final-cta-buttons">
+                    <a href="#line-cta" class="btn-primary large-btn pulse-btn">
+                        <i class="fab fa-line"></i>
+                        免費加入 LINE，領取資源包
+                    </a>
+                    <a href="#courses" class="btn-outline large-btn">
+                        查看所有課程
+                    </a>
+                </div>
+                <div class="guarantee-badge">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>7 天不滿意全額退款保證</span>
                 </div>
             </div>
         </div>
@@ -278,28 +667,61 @@
     <!-- Footer -->
     <footer class="footer">
         <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <h4>Eddie記憶學院</h4>
-                    <p>專業記憶力訓練領導品牌</p>
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <div class="footer-logo">🤖 Eddie<span>Academy</span></div>
+                    <p>台灣最懂 AI 工具應用的教育品牌<br>讓每個人都能駕馭 AI，創造無限可能</p>
+                    <div class="social-links">
+                        <a href="https://lin.ee/your-line-id" target="_blank" class="social-btn line-btn">
+                            <i class="fab fa-line"></i>
+                        </a>
+                        <a href="#" class="social-btn ig-btn">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-btn fb-btn">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                    </div>
                 </div>
-                <div class="footer-section">
-                    <h4>聯絡我們</h4>
-                    <p>Email: contact@eddie-academy.com</p>
-                    <p>Line: @eddie-memory</p>
-                </div>
-                <div class="footer-section">
+
+                <div class="footer-links">
                     <h4>課程資訊</h4>
-                    <p><a href="#challenge">免費體驗</a></p>
-                    <p><a href="#testimonials">學員見證</a></p>
+                    <ul>
+                        <li><a href="#courses">AI 讀書神器工作坊</a></li>
+                        <li><a href="#courses">Cursor 職場加速器</a></li>
+                        <li><a href="#courses">親子 AI 共學營</a></li>
+                        <li><a href="#courses">ChatGPT 入門班</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h4>快速連結</h4>
+                    <ul>
+                        <li><a href="#tools">AI 工具介紹</a></li>
+                        <li><a href="#testimonials">學員見證</a></li>
+                        <li><a href="#faq">常見問題</a></li>
+                        <li><a href="#line-cta">免費諮詢</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-contact">
+                    <h4>聯絡我們</h4>
+                    <p><i class="fab fa-line"></i> LINE 官方帳號</p>
+                    <p><i class="fab fa-instagram"></i> Instagram: @eddie_academy_tw</p>
+                    <p><i class="fas fa-envelope"></i> contact@eddie-academy.com</p>
+                    <div class="footer-note">
+                        🕐 週一至週六 9:00–21:00 回覆
+                    </div>
                 </div>
             </div>
+
             <div class="footer-bottom">
-                <p>&copy; 2026 Eddie記憶學院 版權所有</p>
+                <p>© 2026 Eddie Academy 版權所有｜台灣 AI 教育領先品牌</p>
             </div>
         </div>
     </footer>
 
     <script src="script.js"></script>
 </body>
+
 </html>
