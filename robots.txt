@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://youcan689.github.io/eddie-academy/sitemap.xml
